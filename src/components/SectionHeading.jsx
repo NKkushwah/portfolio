@@ -1,0 +1,37 @@
+import { motion } from 'framer-motion'
+
+export default function SectionHeading({ eyebrow, title, description, align = 'left' }) {
+  return (
+    <div className={`mb-14 ${align === 'center' ? 'text-center mx-auto max-w-2xl' : ''}`}>
+      <motion.span
+        className="eyebrow"
+        initial={{ opacity: 0, y: 10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.4 }}
+      >
+        {eyebrow}
+      </motion.span>
+      <motion.h2
+        className="heading-lg"
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: 0.05 }}
+      >
+        {title}
+      </motion.h2>
+      {description && (
+        <motion.p
+          className="body-text mt-4"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+        >
+          {description}
+        </motion.p>
+      )}
+    </div>
+  )
+}

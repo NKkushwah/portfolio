@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  background-color: #070b14;
+  overflow-x: hidden;
+}
+
+body {
+  cursor: default;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #070b14;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #14b8a6, #ff6b4a);
+  border-radius: 10px;
+}
+
+/* Selection */
+::selection {
+  background: #14b8a6;
+  color: #fff;
+}
+
+/* Focus visibility for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #ff6b4a;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/[0.04] backdrop-blur-xl border border-white/[0.08];
+  }
+
+  .glass-card {
+    @apply glass rounded-2xl shadow-glass transition-all duration-300;
+  }
+
+  .glass-card:hover {
+    @apply border-primary/30 shadow-glow;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 font-medium text-white bg-gradient-primary shadow-glow transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98];
+  }
+
+  .btn-outline {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 font-medium text-white glass transition-all duration-300 hover:border-accent/50 hover:text-accent hover:scale-[1.03] active:scale-[0.98];
+  }
+
+  .section {
+    @apply relative mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12 py-24 sm:py-28;
+  }
+
+  .eyebrow {
+    @apply inline-block text-xs sm:text-sm font-mono uppercase tracking-[0.25em] text-accent mb-4;
+  }
+
+  .heading-lg {
+    @apply font-display font-bold text-3xl sm:text-4xl md:text-5xl text-white leading-tight;
+  }
+
+  .body-text {
+    @apply text-secondary text-base sm:text-lg leading-relaxed;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-primary bg-clip-text text-transparent;
+  }
+
+  .tech-badge {
+    @apply text-xs font-mono px-3 py-1 rounded-full border border-white/10 bg-white/5 text-secondary;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none !important;
+  }
+}
